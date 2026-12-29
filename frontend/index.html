@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineSense | AI Movie Genre Classifier</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <div class="logo">
+            Cine<span>Sense</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#featured">Discover</a>
+            <a href="#classifier">AI Classifier</a>
+            <a href="#dashboard">Dashboard</a>
+        </nav>
+
+        <div class="nav-text">
+            <span class="status-dot"></span>
+            AI Powered
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <p class="tagline">✦ INTELLIGENT MOVIE DISCOVERY</p>
+
+            <h1>
+                Every Movie Has a Story.<br>
+                <span>Discover Its Genre.</span>
+            </h1>
+
+            <p class="hero-description">
+                Explore movies, analyse storylines and discover movie genres
+                using the power of machine learning.
+            </p>
+
+            <a href="#classifier" class="hero-btn">
+                Explore AI Classifier →
+            </a>
+
+        </section>
+
+        <!-- FEATURED MOVIES -->
+        <section class="featured-section" id="featured">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-label">EXPLORE CINEMA</p>
+                    <h2>Popular Movies</h2>
+                    <p>Discover some popular movies across different genres.</p>
+                </div>
+
+            </div>
+
+            <div class="featured-movies" id="featuredMovies">
+
+                <!-- Posters can be loaded dynamically using JavaScript -->
+
+                <div class="featured-card">
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg"
+                        alt="Inception movie poster"
+                        loading="lazy"
+                    >
+                    <div class="featured-info">
+                        <h3>Inception</h3>
+                        <span>Sci-Fi / Thriller</span>
+                    </div>
+                </div>
+
+                <div class="featured-card">
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg"
+                        alt="Interstellar movie poster"
+                        loading="lazy"
+                    >
+                    <div class="featured-info">
+                        <h3>Interstellar</h3>
+                        <span>Sci-Fi / Adventure</span>
+                    </div>
+                </div>
+
+                <div class="featured-card">
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg"
+                        alt="Titanic movie poster"
+                        loading="lazy"
+                    >
+                    <div class="featured-info">
+                        <h3>Titanic</h3>
+                        <span>Romance / Drama</span>
+                    </div>
+                </div>
+
+                <div class="featured-card">
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg"
+                        alt="Joker movie poster"
+                        loading="lazy"
+                    >
+                    <div class="featured-info">
+                        <h3>Joker</h3>
+                        <span>Crime / Drama</span>
+                    </div>
+                </div>
+
+                <div class="featured-card">
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg"
+                        alt="The Shawshank Redemption movie poster"
+                        loading="lazy"
+                    >
+                    <div class="featured-info">
+                        <h3>Shawshank Redemption</h3>
+                        <span>Drama</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- AI CLASSIFIER -->
+        <section class="prediction-section" id="classifier">
+
+            <div class="prediction-intro">
+
+                <p class="section-label">POWERED BY MACHINE LEARNING</p>
+
+                <h2>
+                    Discover the Genre<br>
+                    Behind Your Story.
+                </h2>
+
+                <p>
+                    Enter a movie title and storyline. Our trained machine
+                    learning model will analyse the description and predict
+                    its most likely genre.
+                </p>
+
+                <div class="feature-points">
+                    <span>✓ Text analysis</span>
+                    <span>✓ AI prediction</span>
+                    <span>✓ Instant results</span>
+                </div>
+
+            </div>
+
+            <div class="prediction-card">
+
+                <div class="form-heading">
+                    <div>
+                        <p class="section-label">AI CLASSIFICATION</p>
+                        <h2>Classify Your Movie</h2>
+                        <p class="subtitle">
+                            Enter your movie information below.
+                        </p>
+                    </div>
+
+                    <div class="ai-icon">✦</div>
+                </div>
+
+                <form id="movieForm">
+
+                    <label for="title">Movie Title</label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="e.g. Inception"
+                        required
+                    >
+
+                    <label for="description">Movie Description</label>
+
+                    <textarea
+                        id="description"
+                        rows="5"
+                        placeholder="Describe the movie storyline..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" id="predictBtn">
+                        <span>✦</span> Predict Movie Genre
+                    </button>
+
+                </form>
+
+                <!-- PREDICTION RESULT -->
+                <div id="result" class="result hidden">
+
+                    <p class="result-label">YOUR PREDICTION RESULT</p>
+
+                    <h2 id="genreResult"></h2>
+
+                    <p id="confidenceResult"></p>
+
+                </div>
+
+                <p id="message" class="message"></p>
+
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="dashboard" id="dashboard">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-label">YOUR COLLECTION</p>
+                    <h2>Movie Dashboard</h2>
+                    <p>Track your movie classification activity.</p>
+                </div>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon">🎬</div>
+                    <p>Total Movies</p>
+                    <h2 id="totalMovies">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✦</div>
+                    <p>Unique Genres</p>
+                    <h2 id="totalGenres">0</h2>
+                </div>
+
+            </div>
+
+            <!-- SAVED MOVIE HISTORY -->
+            <div class="history-section">
+
+                <div class="history-header">
+
+                    <div>
+                        <h2>Saved Movie History</h2>
+                        <p>Your previously classified movies.</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="⌕ Search movies..."
+                    >
+
+                </div>
+
+                <div id="movieList" class="movie-list">
+
+                    <p class="empty">Loading movies...</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="logo">
+                Cine<span>Sense</span>
+            </div>
+
+            <p>
+                Discover stories. Explore genres. Powered by machine learning.
+            </p>
+
+            <p class="copyright">
+                © 2026 CineSense | AI Movie Genre Classification Project
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
